@@ -21,13 +21,12 @@ def load_paradetox() -> list[dict[str, str]]:
     pairs = []
     for row in ds:
         toxic = row["en_toxic_comment"]
-        # paradetox has multiple neutral references; use each as a separate pair
-        for neutral in row["en_neutral_comment"]:
-            if neutral and neutral.strip():
-                pairs.append({
-                    "input_text": toxic.strip(),
-                    "target_text": neutral.strip(),
-                })
+        neutral = row["en_neutral_comment"]
+        if neutral and neutral.strip():
+            pairs.append({
+                "input_text": toxic.strip(),
+                "target_text": neutral.strip(),
+            })
     return pairs
 
 

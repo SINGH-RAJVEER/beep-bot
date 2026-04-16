@@ -104,7 +104,7 @@ def main():
         train_dataset=tokenized["train"],
         eval_dataset=tokenized["validation"],
         data_collator=data_collator,
-        tokenizer=tokenizer,
+        processing_class=tokenizer,
     )
 
     trainer.train()
