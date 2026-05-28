@@ -1,0 +1,31 @@
+services:
+  compiler:
+    build:
+      context: ./apps/compiler
+      dockerfile: Dockerfile
+    volumes:
+      # Mount the pre-trained model — no retraining happens at runtime
+      - ./output:/app/output:ro
+    environment:
+      ADAPTER_PATH: /app/output/bart-detox-childfriendly/final_adapter
+      DICT_PATH: /app/data/euphemism_dict.json
+    expose:
+      - "8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      compiler:
+        condition: service_healthy
+    restart: unless-stopped
