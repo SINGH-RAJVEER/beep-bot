@@ -6,7 +6,7 @@
 **Version:** 1.0
 **Architecture:** BART-base + LoRA
 **Task:** Sequence-to-Sequence Style Transfer (Detoxification)
-**Hardware Target:** NVIDIA RTX 4060 (8 GB VRAM)
+**Hardware Target:** NVIDIA RTX 4060 - Laptop (8 GB VRAM)
 **Base Parameters:** 139,420,416
 **Trainable Parameters (LoRA):** ~1,507,328 (≈1.08%)
 
@@ -37,7 +37,10 @@
 
 ## 1. Abstract
 
-**Beep-Bot** is a small language model (SLM) fine-tuned for the task of *child-friendly text detoxification*: given an input sentence containing profanity, insults, or otherwise toxic language, the model produces a semantically equivalent, grammatically fluent, and completely age-appropriate rewrite. The system comprises three layers: (1) a sequence-to-sequence neural network based on BART-base augmented with Low-Rank Adaptation (LoRA) adapters, (2) a three-pass data augmentation pipeline that transforms standard detoxification corpora into child-friendly training signal, and (3) a deterministic regular-expression post-processor that provides a hard safety guarantee over the vocabulary of toxic tokens.
+**Beep-Bot** is a small language model (SLM) fine-tuned for the task of *child-friendly text detoxification*: given an input sentence containing profanity, insults, or otherwise toxic language, the model produces a semantically equivalent, grammatically fluent, and completely age-appropriate rewrite. The system comprises three layers:
+- A sequence-to-sequence neural network based on `BART-base` augmented with Low-Rank Adaptation (LoRA) adapters.
+- A three-pass data augmentation pipeline that transforms standard detoxification corpora into child-friendly training signal.
+- A deterministic regular-expression post-processor that provides a hard safety guarantee over the vocabulary of toxic tokens.
 
 Mathematically, the core task is framed as conditional text generation. Let `x = (x_1, x_2, ..., x_n)` be a source token sequence containing toxic content. The model learns a conditional probability distribution:
 
@@ -1620,7 +1623,7 @@ The dictionary `data/euphemism_dict.json` contains 66 entries mapping toxic toke
 | Abbreviated forms | wtf, stfu, gtfo, lmao | ~5 |
 | Multi-word phrases | shut up, screw you | ~4 |
 | Mild toxic | retard, bastard, bitch | ~8 |
-| Other | ~8 |
+| Other | | ~8 |
 | **Total** | | **66** |
 
 **Average euphemisms per entry:** ~2 (range: 1–4)
@@ -1696,5 +1699,3 @@ This introduces lexical diversity in the training targets, which is desirable: t
 *End of Beep-Bot Technical Reference v1.0*
 
 ---
-
-> This document covers the complete mathematical and engineering specification of Beep-Bot. For questions about the implementation, refer to the source files in `src/slm/`. For training and evaluation procedures, see `scripts/run_train.sh` and `scripts/run_eval.sh`.

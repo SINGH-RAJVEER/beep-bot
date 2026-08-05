@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Send, Loader2, Volume2, AlertCircle } from "lucide-react";
+import { Send, Volume2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 interface Message {
@@ -11,6 +10,20 @@ interface Message {
   role: "user" | "bot";
   text: string;
   original?: string;
+}
+
+function TypingDots() {
+  return (
+    <div className="flex items-center gap-1.5 px-1 py-1">
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className="h-2 w-2 rounded-full bg-muted-foreground animate-[dot-bounce_1.2s_ease-in-out_infinite]"
+          style={{ animationDelay: `${i * 0.2}s` }}
+        />
+      ))}
+    </div>
+  );
 }
 
 export function Chat() {
@@ -81,36 +94,36 @@ export function Chat() {
 
   return (
     <div className="flex flex-col h-full">
-      <ScrollArea className="flex-1 px-4 py-4">
-        <div className="flex flex-col gap-4 max-w-2xl mx-auto">
+      <ScrollArea className="flex-1 px-6 py-8">
+        <div className="flex flex-col gap-7 max-w-2xl mx-auto">
           {messages.map((msg) => (
             <div
               key={msg.id}
               className={cn(
-                "flex flex-col gap-1",
+                "flex flex-col gap-2 animate-[slide-up_0.22s_ease-out]",
                 msg.role === "user" ? "items-end" : "items-start"
               )}
             >
               {msg.role === "user" ? (
-                <div className="bg-primary text-primary-foreground rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[80%] text-sm">
+                <div className="bg-primary text-primary-foreground rounded-xl px-5 py-3.5 max-w-[78%] text-base leading-relaxed">
                   {msg.text}
                 </div>
               ) : (
-                <div className="flex flex-col gap-1 max-w-[80%]">
-                  <div className="flex items-center gap-2 px-1">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
-                      <Volume2 className="h-3.5 w-3.5 text-primary" />
+                <div className="flex flex-col gap-2 max-w-[78%]">
+                  <div className="flex items-center gap-2.5 px-1">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary">
+                      <Volume2 className="h-3.5 w-3.5 text-foreground" />
                     </div>
-                    <span className="text-xs font-medium text-muted-foreground">
+                    <span className="text-xs font-medium text-muted-foreground tracking-widest uppercase">
                       Beep Bot
                     </span>
                     {msg.original && (
-                      <Badge variant="secondary" className="text-[10px] h-4">
+                      <span className="text-xs text-muted-foreground border border-border rounded px-1.5 py-0.5">
                         cleaned
-                      </Badge>
+                      </span>
                     )}
                   </div>
-                  <div className="bg-muted rounded-2xl rounded-tl-sm px-4 py-2.5 text-sm text-foreground">
+                  <div className="bg-card border border-border rounded-xl px-5 py-3.5 text-base text-foreground leading-relaxed">
                     {msg.text}
                   </div>
                 </div>
@@ -119,19 +132,24 @@ export function Chat() {
           ))}
 
           {loading && (
-            <div className="flex items-start gap-2">
-              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
-                <Volume2 className="h-3.5 w-3.5 text-primary" />
+            <div className="flex flex-col gap-2 items-start animate-[slide-up_0.22s_ease-out]">
+              <div className="flex items-center gap-2.5 px-1">
+                <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary">
+                  <Volume2 className="h-3.5 w-3.5 text-foreground" />
+                </div>
+                <span className="text-xs font-medium text-muted-foreground tracking-widest uppercase">
+                  Beep Bot
+                </span>
               </div>
-              <div className="bg-muted rounded-2xl rounded-tl-sm px-4 py-3">
-                <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+              <div className="bg-card border border-border rounded-xl px-5 py-4">
+                <TypingDots />
               </div>
             </div>
           )}
 
           {error && (
-            <div className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-2.5 text-sm text-destructive max-w-[80%]">
-              <AlertCircle className="h-4 w-4 shrink-0" />
+            <div className="flex items-center gap-3 rounded-xl border border-destructive/30 bg-destructive/8 px-5 py-3.5 text-base text-destructive max-w-[78%] animate-[slide-up_0.22s_ease-out]">
+              <AlertCircle className="h-5 w-5 shrink-0" />
               {error}
             </div>
           )}
@@ -140,32 +158,26 @@ export function Chat() {
         </div>
       </ScrollArea>
 
-      <div className="border-t bg-background px-4 py-3">
-        <div className="flex gap-2 max-w-2xl mx-auto">
+      <div className="border-t border-border bg-card px-6 py-4">
+        <div className="flex gap-3 max-w-2xl mx-auto">
           <Input
             placeholder="Type something..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKeyDown}
             disabled={loading}
-            className="flex-1"
+            className="flex-1 h-12 text-base bg-background border-border focus-visible:ring-ring/40 placeholder:text-muted-foreground/50"
             autoFocus
           />
           <Button
             onClick={send}
             disabled={!input.trim() || loading}
             size="icon"
+            className="h-12 w-12 shrink-0"
           >
-            {loading ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Send className="h-4 w-4" />
-            )}
+            <Send className="h-5 w-5" />
           </Button>
         </div>
-        <p className="text-center text-[11px] text-muted-foreground mt-2">
-          Beep Bot rewrites messages to be child-friendly using AI
-        </p>
       </div>
     </div>
   );

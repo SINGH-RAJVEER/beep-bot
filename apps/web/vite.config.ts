@@ -11,13 +11,14 @@ export default defineConfig({
     },
   },
   server: {
+    host: true,
     proxy: {
       "/api": {
-        target: "http://localhost:8000",
+        target: process.env.API_URL ?? "http://localhost:8000",
         changeOrigin: true,
       },
       "/health": {
-        target: "http://localhost:8000",
+        target: process.env.API_URL ?? "http://localhost:8000",
         changeOrigin: true,
       },
     },

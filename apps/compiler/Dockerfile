@@ -2,10 +2,12 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-RUN pip install uv --no-cache-dir
+# Install uv from its official image — avoids pip network issues
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 
 COPY pyproject.toml uv.lock ./
-RUN uv sync --no-dev --frozen
+# Install only deps first (project src not needed yet — better layer caching)
+RUN uv sync --no-dev --frozen --no-install-project
 
 COPY src/ ./src/
 COPY data/euphemism_dict.json ./data/euphemism_dict.json

@@ -1,4 +1,4 @@
-# SLM-Detox: Child-Friendly Text Detoxification
+# BeepBot: Child-Friendly Text Detoxification
 
 A small language model that rewrites toxic/profane text into child-friendly alternatives while preserving the original meaning.
 
@@ -20,20 +20,6 @@ The model learns to rephrase naturally (not just word-swap), and a deterministic
 - **Data**: ParaDetox dataset + 3-pass child-friendly augmentation
 - **Safety net**: Regex-based euphemism post-processor catches any model leakage
 - **Hardware**: Trained on RTX 4060 (8GB VRAM) with FP16 + gradient checkpointing
-
-## Quick Start
-
-```bash
-# Install dependencies
-uv sync
-
-# Full pipeline: data prep + training + evaluation
-bash scripts/run_train.sh
-bash scripts/run_eval.sh
-
-# Interactive inference
-uv run python -m slm.inference --adapter output/bart-detox-childfriendly/final_adapter
-```
 
 ## Documentation
 
@@ -71,11 +57,3 @@ beepbot/
     test_inference.py       # Inference pipeline tests
   docs/                     # This documentation
 ```
-
-## Key Design Decisions
-
-1. **BART-base over larger models**: Fits in 8GB VRAM without quantization
-2. **LoRA over full fine-tuning**: 70x fewer trainable parameters, same quality for this task
-3. **Post-processor safety net**: Deterministic guarantee -- zero profanity in output regardless of model quality
-4. **3-pass augmentation**: Fixes ParaDetox's deletion-heavy style, adds child-friendly vocabulary
-5. **Longest-first regex matching**: Handles multi-word phrases ("shut up") before individual words
