@@ -49,7 +49,7 @@ uv run python -m slm.inference --adapter output/bart-detox-childfriendly/final_a
 ## Project Structure
 
 ```
-SLM/
+beepbot/
   configs/
     train_config.yaml       # All hyperparameters
   data/
