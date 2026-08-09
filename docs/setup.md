@@ -3,6 +3,8 @@
 ## Requirements
 
 - Python >= 3.10
+- Bun >= 1.3
+- [devenv](https://devenv.sh/) for the development shell
 - NVIDIA GPU with CUDA support (tested on RTX 4060 8GB)
 - [uv](https://docs.astral.sh/uv/) package manager
 - ~5GB disk space (model downloads + dataset + checkpoints)
@@ -11,14 +13,24 @@
 
 ```bash
 # Clone the project
-cd /path/to/SLM
+cd /path/to/beepbot
 
-# Install all dependencies (including dev/test)
-uv sync
+# Enter the reproducible development environment
+devenv shell
+
+# Install the web workspace and Nx dependencies
+bun install
+
+# Install compiler dependencies (including dev/test)
+cd apps/compiler
+uv sync --extra dev
+cd ../..
 
 # Verify GPU is detected
+cd apps/compiler
 uv run python -c "import torch; print(torch.cuda.get_device_name(0))"
 # Expected: NVIDIA GeForce RTX 4060
+cd ../..
 ```
 
 ## Dependencies
@@ -42,7 +54,7 @@ uv run python -c "import torch; print(torch.cuda.get_device_name(0))"
 
 ## CUDA / GPU Setup
 
-The project requires CUDA-enabled PyTorch. `uv sync` will install the correct version from pyproject.toml. Verify:
+The project requires CUDA-enabled PyTorch. `uv sync --extra dev` will install the correct version from `apps/compiler/pyproject.toml`. Verify:
 
 ```bash
 uv run python -c "
@@ -63,10 +75,44 @@ If CUDA is not detected:
 ## Running Tests
 
 ```bash
-uv run pytest tests/ -v
+# Python compiler tests through Nx
+bun run test
+
+# Web lint through Nx
+bun run lint
 ```
 
 Tests are pure unit tests that don't require a GPU or trained model.
+
+## Nx Targets
+
+Nx is the monorepo task runner. The `web` project delegates to Bun scripts, while the `compiler` project delegates to uv commands.
+
+```bash
+bun run dev                 # nx run web:dev
+bun run compiler:dev        # nx run compiler:dev
+bun run build               # nx run web:build
+bun run lint                # nx run web:lint (Biome)
+bun run format              # nx run web:format (Biome)
+bun run test                # nx run compiler:test (uv run --extra dev pytest)
+bunx nx graph               # Open the project graph
+```
+
+Run the complete local stack with `devenv up`. The devenv starts the Bun web server and compiler API together, and the Bun server proxies API requests to the compiler.
+
+## Just Commands
+
+The root `Justfile` provides short aliases for the common workspace operations:
+
+```bash
+just install       # Install Bun and compiler dependencies
+just dev           # Start the full devenv
+just build         # Build the web application
+just lint          # Run Biome checks
+just format        # Format web sources with tabs
+just test          # Run compiler tests
+just check         # Run formatting, lint, build, and tests
+```
 
 ## Troubleshooting
 

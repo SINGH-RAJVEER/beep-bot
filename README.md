@@ -25,35 +25,48 @@ The model learns to rephrase naturally (not just word-swap), and a deterministic
 
 | Document | Description |
 |----------|-------------|
-| [Architecture](architecture.md) | System design, model choice, augmentation strategy |
-| [Setup](setup.md) | Environment setup and dependency installation |
-| [Training](training.md) | Training pipeline, config options, GPU optimization |
-| [Evaluation](evaluation.md) | Metrics definitions, targets, and how to interpret results |
-| [Usage](usage.md) | Inference API, interactive mode, batch processing |
-| [Data](data.md) | Dataset preparation, augmentation passes, euphemism dictionary |
+| [Architecture](docs/architecture.md) | System design, model choice, augmentation strategy |
+| [Setup](docs/setup.md) | Environment setup, Nx targets, and dependency installation |
+| [Training](docs/training.md) | Training pipeline, config options, GPU optimization |
+| [Evaluation](docs/evaluation.md) | Metrics definitions, targets, and how to interpret results |
+| [Usage](docs/usage.md) | Inference API, interactive mode, batch processing |
+| [Data](docs/data.md) | Dataset preparation, augmentation passes, euphemism dictionary |
+
+## Monorepo Commands
+
+The workspace uses Nx to orchestrate the TypeScript web app and Python compiler while keeping Bun and uv as their native package managers.
+
+```bash
+# Install web and Nx dependencies
+bun install
+
+# Start the web app
+bun run dev
+
+# Start the compiler API
+bun run compiler:dev
+
+# Build, lint, or test individual projects
+bun run build
+bun run lint
+bun run format
+bun run test
+
+# Inspect the Nx project graph
+bun run graph
+```
+
+For the full development stack, enter the devenv and run `devenv up`.
 
 ## Project Structure
 
 ```
 beepbot/
-  configs/
-    train_config.yaml       # All hyperparameters
-  data/
-    euphemism_dict.json     # 66 profanity -> child-friendly mappings
-    prepare_dataset.py      # Downloads ParaDetox + runs augmentation
-    augment_childfriendly.py # 3-pass augmentation logic
-  src/slm/
-    model.py                # BART + LoRA loading
-    train.py                # Training entry point
-    inference.py            # Detoxifier class
-    postprocess.py          # Deterministic safety net
-    evaluate.py             # STA/SIM/FL/CF/J metrics
-  scripts/
-    run_train.sh            # Full training pipeline
-    run_eval.sh             # Evaluation script
-  tests/
-    test_augmentation.py    # Augmentation unit tests
-    test_postprocess.py     # Post-processor tests
-    test_inference.py       # Inference pipeline tests
-  docs/                     # This documentation
+  apps/
+    compiler/               # Python FastAPI compiler and model pipeline
+    web/                    # React client bundled and served by Bun
+  docs/                     # Technical and project documentation
+  nx.json                   # Nx task defaults
+  package.json              # Workspace scripts and Nx dependency
+  devenv.nix                # Full-stack development environment
 ```

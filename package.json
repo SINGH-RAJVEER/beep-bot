@@ -1,16 +1,22 @@
 {
-  "name": "beep-bot",
-  "private": true,
-  "workspaces": [
-    "apps/web"
-  ],
-  "scripts": {
-    "dev": "turbo dev",
-    "build": "turbo build",
-    "lint": "turbo lint"
-  },
-  "devDependencies": {
-    "turbo": "^2.3.3"
-  },
-  "packageManager": "bun@1.3.11"
+	"name": "beep-bot",
+	"private": true,
+	"workspaces": [
+		"apps/web"
+	],
+	"scripts": {
+		"dev": "nx run web:dev",
+		"build": "nx run web:build",
+		"lint": "nx run web:lint",
+		"format": "nx run web:format",
+		"format:check": "nx run web:format-check",
+		"test": "nx run compiler:test",
+		"compiler:dev": "nx run compiler:dev",
+		"compiler:test": "nx run compiler:test",
+		"graph": "nx graph"
+	},
+	"devDependencies": {
+		"nx": "^23.1.1"
+	},
+	"packageManager": "bun@1.3.11"
 }

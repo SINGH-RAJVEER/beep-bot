@@ -19,11 +19,11 @@ __pycache__/
 .env.local
 .env.*.local
 
-# Turbo
-.turbo/
+# Nx
+.nx/
 
-# Bun
-bun.lock
+# devenv build state
+.devenv/
 
 # Editor
 .DS_Store

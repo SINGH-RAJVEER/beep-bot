@@ -1,0 +1,39 @@
+{
+	"$schema": "../../node_modules/nx/schemas/project-schema.json",
+	"name": "compiler",
+	"projectType": "application",
+	"sourceRoot": "apps/compiler/src",
+	"targets": {
+		"dev": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "uv run uvicorn main:app --host 0.0.0.0 --port 8000 --reload",
+				"cwd": "apps/compiler"
+			}
+		},
+		"test": {
+			"executor": "nx:run-commands",
+			"options": {
+				"command": "uv run --extra dev pytest",
+				"cwd": "apps/compiler"
+			}
+		},
+		"train": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "bash scripts/run_train.sh",
+				"cwd": "apps/compiler"
+			}
+		},
+		"eval": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "bash scripts/run_eval.sh",
+				"cwd": "apps/compiler"
+			}
+		}
+	}
+}
