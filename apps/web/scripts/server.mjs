@@ -2,7 +2,6 @@ import { extname, join, resolve } from "node:path";
 
 const port = Number(process.env.PORT ?? 3000);
 const host = process.env.HOST ?? "0.0.0.0";
-const apiUrl = process.env.API_URL ?? "http://localhost:8000";
 const dist = resolve("./dist");
 
 const contentTypes = {
@@ -10,26 +9,9 @@ const contentTypes = {
 	".html": "text/html; charset=utf-8",
 	".js": "text/javascript; charset=utf-8",
 	".json": "application/json; charset=utf-8",
+	".onnx": "application/octet-stream",
 	".svg": "image/svg+xml",
 };
-
-async function proxy(request, pathname, search) {
-	const target = new URL(`${pathname}${search}`, apiUrl);
-	const headers = new Headers(request.headers);
-	headers.delete("host");
-	const body = ["GET", "HEAD"].includes(request.method) ? undefined : await request.arrayBuffer();
-
-	try {
-		return await fetch(target, {
-			method: request.method,
-			headers,
-			body,
-		});
-	} catch (error) {
-		console.error(`Unable to reach compiler at ${target}:`, error);
-		return Response.json({ detail: "Compiler service unavailable" }, { status: 502 });
-	}
-}
 
 async function serveStatic(pathname) {
 	const requested = pathname === "/" ? "index.html" : pathname.slice(1);
@@ -58,9 +40,6 @@ const server = Bun.serve({
 	port,
 	async fetch(request) {
 		const url = new URL(request.url);
-		if (url.pathname.startsWith("/api/") || url.pathname === "/health") {
-			return proxy(request, url.pathname, url.search);
-		}
 		return serveStatic(url.pathname);
 	},
 });

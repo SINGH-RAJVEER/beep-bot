@@ -98,7 +98,19 @@ bun run test                # nx run compiler:test (uv run --extra dev pytest)
 bunx nx graph               # Open the project graph
 ```
 
-Run the complete local stack with `devenv up`. The devenv starts the Bun web server and compiler API together, and the Bun server proxies API requests to the compiler.
+Run the web application with `devenv up`. The development environment starts the Bun server, which serves the ONNX model assets directly to the browser.
+
+## Browser Model Export
+
+The web application runs the merged BART model locally through ONNX Runtime Web with the WebGPU execution provider. Export it after training or whenever the adapter changes:
+
+```bash
+bun run export:onnx
+```
+
+The command merges the LoRA adapter, exports the FP16 encoder and merged decoder graphs to `apps/web/public/models/beepbot/onnx`, and copies the tokenizer and euphemism dictionary alongside them. Git LFS tracks the large ONNX graph files. The exported model requires a WebGPU-capable browser; no compiler API is used for browser inference.
+
+Run the browser application after exporting with `devenv up` or `bun run dev`.
 
 ## Just Commands
 
@@ -107,6 +119,7 @@ The root `Justfile` provides short aliases for the common workspace operations:
 ```bash
 just install       # Install Bun and compiler dependencies
 just dev           # Start the full devenv
+just export-onnx   # Export the merged model for browser inference
 just build         # Build the web application
 just lint          # Run Biome checks
 just format        # Format web sources with tabs

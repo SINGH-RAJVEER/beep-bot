@@ -1,5 +1,6 @@
 import { AlertCircle, Send, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { detoxify, preloadDetoxifier } from "../lib/detoxifier";
 import { cn } from "../lib/utils";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -40,6 +41,12 @@ export function Chat() {
 	const bottomRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
+		preloadDetoxifier().catch((reason: unknown) => {
+			setError(reason instanceof Error ? reason.message : "Unable to initialize the WebGPU model.");
+		});
+	}, []);
+
+	useEffect(() => {
 		if (messages.length > 0 || loading) {
 			bottomRef.current?.scrollIntoView({ behavior: "smooth" });
 		}
@@ -61,23 +68,12 @@ export function Chat() {
 		setLoading(true);
 
 		try {
-			const res = await fetch("/api/detoxify", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ text }),
-			});
-
-			if (!res.ok) {
-				const body = await res.json().catch(() => ({}));
-				throw new Error(body.detail ?? `Server error ${res.status}`);
-			}
-
-			const data = await res.json();
+			const detoxified = await detoxify(text);
 			const botMsg: Message = {
 				id: crypto.randomUUID(),
 				role: "bot",
-				text: data.detoxified,
-				original: data.original,
+				text: detoxified,
+				original: text,
 			};
 			setMessages((prev) => [...prev, botMsg]);
 		} catch (err) {

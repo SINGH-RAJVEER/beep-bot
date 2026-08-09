@@ -34,6 +34,14 @@
 				"command": "bash scripts/run_eval.sh",
 				"cwd": "apps/compiler"
 			}
+		},
+		"export-onnx": {
+			"executor": "nx:run-commands",
+			"cache": false,
+			"options": {
+				"command": "uv run --extra export python scripts/export_onnx.py",
+				"cwd": "apps/compiler"
+			}
 		}
 	}
 }

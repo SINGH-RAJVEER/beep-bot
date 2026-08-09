@@ -13,6 +13,7 @@
 		"test": "nx run compiler:test",
 		"compiler:dev": "nx run compiler:dev",
 		"compiler:test": "nx run compiler:test",
+		"export:onnx": "nx run compiler:export-onnx",
 		"graph": "nx graph"
 	},
 	"devDependencies": {

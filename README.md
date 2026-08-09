@@ -56,7 +56,7 @@ bun run test
 bun run graph
 ```
 
-For the full development stack, enter the devenv and run `devenv up`.
+For local WebGPU inference, export the model once with `bun run export:onnx`, then enter the devenv and run `devenv up`.
 
 ## Project Structure
 

@@ -101,3 +101,9 @@ The post-processor:
 - **Batch inference**: ~15ms/sample at batch_size=16
 - **CPU inference**: ~200ms/sample (functional but slower)
 - The model uses FP16 on GPU automatically
+
+## Browser Inference
+
+Export the merged adapter for the web application with `bun run export:onnx`. The generated ONNX encoder and decoder graphs, tokenizer, and safety dictionary are served from `apps/web/public/models/beepbot`.
+
+The web client loads those local assets with Transformers.js and ONNX Runtime Web, using the WebGPU execution provider. A WebGPU-capable browser is required; the client does not send text to the Python API.

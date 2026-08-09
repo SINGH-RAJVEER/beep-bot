@@ -14,6 +14,9 @@ web:
 compiler:
 	bun run compiler:dev
 
+export-onnx:
+	bun run export:onnx
+
 build:
 	bun run build
 
