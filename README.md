@@ -63,10 +63,21 @@ For local WebGPU inference, export the model once with `bun run export:onnx`, th
 ```
 beepbot/
   apps/
-    compiler/               # Python FastAPI compiler and model pipeline
-    web/                    # React client bundled and served by Bun
+    web/                    # Browser application and local ONNX inference
+    compiler/               # Python application: API, training, and evaluation
+      src/slm/              # Installable Python package
+      scripts/              # Workflow entry points
+      configs/              # Training configuration
+      data/                 # Dataset and safety dictionary
+      tests/                # Compiler tests
+  output/                   # Model artifacts and trained adapters
   docs/                     # Technical and project documentation
   nx.json                   # Nx task defaults
   package.json              # Workspace scripts and Nx dependency
   devenv.nix                # Full-stack development environment
 ```
+
+The repository follows the conventional polyglot monorepo split: deployable
+applications live under `apps/`, while the Python importable code uses the
+PyPA-recommended `src/` layout. The browser and Python paths are intentionally
+separate because browser inference does not depend on the API.
