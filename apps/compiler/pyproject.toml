@@ -1,7 +1,7 @@
 [project]
 name = "beep-bot-compiler"
 version = "0.1.0"
-description = "Beep Bot — child-friendly text detoxification API using BART-base + LoRA"
+description = "Beep Bot — child-friendly text detoxification training and inference"
 requires-python = ">=3.10"
 dependencies = [
     "torch>=2.2.0",
@@ -13,8 +13,6 @@ dependencies = [
     "sentence-transformers>=2.7.0",
     "sentencepiece>=0.2.0",
     "pyyaml>=6.0",
-    "fastapi>=0.111.0",
-    "uvicorn[standard]>=0.30.0",
 ]
 
 [project.optional-dependencies]

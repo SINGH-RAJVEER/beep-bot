@@ -4,14 +4,6 @@
 	"projectType": "application",
 	"sourceRoot": "apps/compiler/src",
 	"targets": {
-		"dev": {
-			"executor": "nx:run-commands",
-			"cache": false,
-			"options": {
-				"command": "uv run uvicorn slm.api:app --host 0.0.0.0 --port 8000 --reload",
-				"cwd": "apps/compiler"
-			}
-		},
 		"test": {
 			"executor": "nx:run-commands",
 			"options": {

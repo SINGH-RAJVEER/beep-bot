@@ -109,5 +109,5 @@ Export the merged adapter for the web application with `bun run export:onnx`. Th
 The web client first loads the local FP16 bundle with Transformers.js and ONNX
 Runtime Web's WebGPU execution provider. If WebGPU is unavailable, cannot
 create a model session, or fails an inference call, it automatically retries
-with the local FP32 bundle and the WASM execution provider. The client does not
-send text to the Python API.
+with the local FP32 bundle and the WASM execution provider. The client performs
+inference entirely in the browser and does not send text to a backend.

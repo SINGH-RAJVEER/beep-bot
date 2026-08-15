@@ -10,4 +10,5 @@ The web client is a React application bundled with `Bun.build`, styled with Tail
 	bun run serve     # Serve the existing dist/ directory
 ```
 
-The Bun server serves `dist/` and proxies `/api/*` and `/health` to `API_URL`, which defaults to `http://localhost:8000`.
+The Bun server serves `dist/` as static files. Browser inference runs locally
+with the exported ONNX bundles and does not proxy requests to a backend.

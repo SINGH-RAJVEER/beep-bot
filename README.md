@@ -46,9 +46,6 @@ git lfs pull
 # Start the web app
 bun run dev
 
-# Start the compiler API
-bun run compiler:dev
-
 # Build, lint, or test individual projects
 bun run build
 bun run lint
@@ -60,8 +57,8 @@ bun run graph
 ```
 
 For local WebGPU inference, export the model once with `bun run export:onnx`,
-then run `just dev`. Devenv starts the web server and optional compiler API;
-opening the web app loads the ONNX model into the browser's WebGPU context.
+then run `just dev`. Devenv starts only the web server; opening the web app
+loads the ONNX model into the browser's WebGPU context.
 
 ## Project Structure
 
@@ -69,7 +66,7 @@ opening the web app loads the ONNX model into the browser's WebGPU context.
 beepbot/
   apps/
     web/                    # Browser application and local ONNX inference
-    compiler/               # Python application: API, training, and evaluation
+    compiler/               # Python training, evaluation, and inference tools
       src/slm/              # Installable Python package
       scripts/              # Workflow entry points
       configs/              # Training configuration

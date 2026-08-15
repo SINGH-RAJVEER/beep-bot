@@ -13,13 +13,6 @@
 	};
 
 	processes = {
-		compiler = {
-			exec = "bun run compiler:dev";
-			ready.http.get = {
-				port = 8000;
-				path = "/health";
-			};
-		};
 		web = {
 			exec = "bun run dev";
 			ready.http.get = {

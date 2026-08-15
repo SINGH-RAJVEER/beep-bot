@@ -94,7 +94,6 @@ Nx is the monorepo task runner. The `web` project delegates to Bun scripts, whil
 
 ```bash
 bun run dev                 # nx run web:dev
-bun run compiler:dev        # nx run compiler:dev
 bun run build               # nx run web:build
 bun run lint                # nx run web:lint (Biome)
 bun run format              # nx run web:format (Biome)
@@ -102,20 +101,18 @@ bun run test                # nx run compiler:test (uv run --extra dev pytest)
 bunx nx graph               # Open the project graph
 ```
 
-Run the full development environment with `just dev` or `devenv up`. It starts
-both supervised processes:
+Run the browser development environment with `just dev` or `devenv up`. It
+starts one supervised process:
 
 - `web` on `http://localhost:3000`, serving the application and local ONNX assets.
-- `compiler` on `http://localhost:8000`, loading the PyTorch model and serving
-  the optional FastAPI endpoints.
 
-The web process does not depend on the compiler process. When a WebGPU-capable
+When a WebGPU-capable
 browser opens the web application, `Chat` preloads the FP16 ONNX model from
 `/models/beepbot`; Transformers.js dispatches it to ONNX Runtime Web's WebGPU
 execution provider. If WebGPU is absent, model-session creation fails, or an
 inference call fails, the client automatically loads the FP32 bundle from
 `/models/beepbot-wasm` through ONNX Runtime Web's WASM execution provider. This
-browser-owned GPU context cannot be preloaded by devenv or the FastAPI process.
+browser-owned GPU context is created by the browser when the page loads.
 
 ## Browser Model Export
 
@@ -132,8 +129,8 @@ tokenizers and safety dictionaries:
 - `apps/web/public/models/beepbot-wasm/onnx`: FP32 graphs for the WASM fallback.
 
 The separate FP32 fallback is required because the WASM path receives float32
-decoder tensors. Git LFS tracks the large ONNX graph files. No compiler API is
-used for browser inference.
+decoder tensors. Git LFS tracks the large ONNX graph files. Browser inference
+does not use a backend service.
 
 If the browser reports `protobuf parsing failed`, the ONNX files are Git LFS
 pointers rather than model files. Run `git lfs pull`, restart `just dev`, and

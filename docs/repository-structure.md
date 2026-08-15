@@ -21,10 +21,6 @@ There is no shared browser/server inference package: the browser consumes ONNX
 artifacts, while the compiler uses PyTorch and Transformers. Keeping these
 execution paths in separate applications prevents accidental runtime coupling.
 
-The API module is `apps/compiler/src/slm/api.py`. `main.py` remains as a small
-compatibility shim for existing commands, but new commands should target
-`slm.api:app` after `uv sync`.
-
 References:
 
 - [Nx monorepo concepts](https://nx.dev/docs/concepts/decisions/why-monorepos)
