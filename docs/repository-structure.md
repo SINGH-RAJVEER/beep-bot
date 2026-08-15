@@ -6,7 +6,7 @@ recommended by the Python Packaging User Guide.
 
 ```text
 apps/
-  web/                         React/WebGPU application
+  web/                         React application with WebGPU and WASM inference
   compiler/                    Python training and inference application
     src/slm/                   installable Python package
     scripts/                   workflow commands

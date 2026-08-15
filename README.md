@@ -40,6 +40,9 @@ The workspace uses Nx to orchestrate the TypeScript web app and Python compiler 
 # Install web and Nx dependencies
 bun install
 
+# Hydrate large model artifacts before running browser inference
+git lfs pull
+
 # Start the web app
 bun run dev
 
@@ -56,7 +59,9 @@ bun run test
 bun run graph
 ```
 
-For local WebGPU inference, export the model once with `bun run export:onnx`, then enter the devenv and run `devenv up`.
+For local WebGPU inference, export the model once with `bun run export:onnx`,
+then run `just dev`. Devenv starts the web server and optional compiler API;
+opening the web app loads the ONNX model into the browser's WebGPU context.
 
 ## Project Structure
 

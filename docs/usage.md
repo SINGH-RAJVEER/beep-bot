@@ -106,4 +106,8 @@ The post-processor:
 
 Export the merged adapter for the web application with `bun run export:onnx`. The generated ONNX encoder and decoder graphs, tokenizer, and safety dictionary are served from `apps/web/public/models/beepbot`.
 
-The web client loads those local assets with Transformers.js and ONNX Runtime Web, using the WebGPU execution provider. A WebGPU-capable browser is required; the client does not send text to the Python API.
+The web client first loads the local FP16 bundle with Transformers.js and ONNX
+Runtime Web's WebGPU execution provider. If WebGPU is unavailable, cannot
+create a model session, or fails an inference call, it automatically retries
+with the local FP32 bundle and the WASM execution provider. The client does not
+send text to the Python API.

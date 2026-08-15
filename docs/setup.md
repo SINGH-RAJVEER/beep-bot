@@ -21,6 +21,10 @@ devenv shell
 # Install the web workspace and Nx dependencies
 bun install
 
+# Download the large ONNX and model artifacts tracked by Git LFS
+git lfs install --local
+git lfs pull
+
 # Install compiler dependencies (including dev/test)
 cd apps/compiler
 uv sync --extra dev
@@ -98,7 +102,20 @@ bun run test                # nx run compiler:test (uv run --extra dev pytest)
 bunx nx graph               # Open the project graph
 ```
 
-Run the web application with `devenv up`. The development environment starts the Bun server, which serves the ONNX model assets directly to the browser.
+Run the full development environment with `just dev` or `devenv up`. It starts
+both supervised processes:
+
+- `web` on `http://localhost:3000`, serving the application and local ONNX assets.
+- `compiler` on `http://localhost:8000`, loading the PyTorch model and serving
+  the optional FastAPI endpoints.
+
+The web process does not depend on the compiler process. When a WebGPU-capable
+browser opens the web application, `Chat` preloads the FP16 ONNX model from
+`/models/beepbot`; Transformers.js dispatches it to ONNX Runtime Web's WebGPU
+execution provider. If WebGPU is absent, model-session creation fails, or an
+inference call fails, the client automatically loads the FP32 bundle from
+`/models/beepbot-wasm` through ONNX Runtime Web's WASM execution provider. This
+browser-owned GPU context cannot be preloaded by devenv or the FastAPI process.
 
 ## Browser Model Export
 
@@ -108,16 +125,32 @@ The web application runs the merged BART model locally through ONNX Runtime Web 
 bun run export:onnx
 ```
 
-The command merges the LoRA adapter, exports the FP16 encoder and merged decoder graphs to `apps/web/public/models/beepbot/onnx`, and copies the tokenizer and euphemism dictionary alongside them. Git LFS tracks the large ONNX graph files. The exported model requires a WebGPU-capable browser; no compiler API is used for browser inference.
+The command merges the LoRA adapter and exports two model bundles with their
+tokenizers and safety dictionaries:
 
-Run the browser application after exporting with `devenv up` or `bun run dev`.
+- `apps/web/public/models/beepbot/onnx`: FP16 graphs for the WebGPU path.
+- `apps/web/public/models/beepbot-wasm/onnx`: FP32 graphs for the WASM fallback.
+
+The separate FP32 fallback is required because the WASM path receives float32
+decoder tensors. Git LFS tracks the large ONNX graph files. No compiler API is
+used for browser inference.
+
+If the browser reports `protobuf parsing failed`, the ONNX files are Git LFS
+pointers rather than model files. Run `git lfs pull`, restart `just dev`, and
+hard-reload the page. Valid model files are hundreds of megabytes; a pointer
+file is only a few lines long. BeepBot does not persist model responses in the
+browser Cache API, so subsequent loads use the hydrated files.
+
+Run the browser application after exporting with `just dev`, `devenv up`, or
+`bun run dev`. The first browser visit selects WebGPU when available, otherwise
+it loads the WASM model.
 
 ## Just Commands
 
 The root `Justfile` provides short aliases for the common workspace operations:
 
 ```bash
-just install       # Install Bun and compiler dependencies
+just install       # Hydrate Git LFS artifacts and install dependencies
 just dev           # Start the full devenv
 just export-onnx   # Export the merged model for browser inference
 just build         # Build the web application
