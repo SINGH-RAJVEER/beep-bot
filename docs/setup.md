@@ -132,11 +132,12 @@ The separate FP32 fallback is required because the WASM path receives float32
 decoder tensors. Git LFS tracks the large ONNX graph files. Browser inference
 does not use a backend service.
 
-If the browser reports `protobuf parsing failed`, the ONNX files are Git LFS
-pointers rather than model files. Run `git lfs pull`, restart `just dev`, and
-hard-reload the page. Valid model files are hundreds of megabytes; a pointer
-file is only a few lines long. BeepBot does not persist model responses in the
-browser Cache API, so subsequent loads use the hydrated files.
+The generated model bundles are intentionally not tracked in Git. Download
+them from [RajveeerSingh/beepbot](https://huggingface.co/RajveeerSingh/beepbot)
+or regenerate them with `bun run export:onnx` after downloading the trained
+adapter and base model. If the browser reports `protobuf parsing failed`, the
+model files are missing or invalid; restore the model bundle and hard-reload the
+page. BeepBot does not persist model responses in the browser Cache API.
 
 Run the browser application after exporting with `just dev`, `devenv up`, or
 `bun run dev`. The first browser visit selects WebGPU when available, otherwise

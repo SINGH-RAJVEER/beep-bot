@@ -6,6 +6,11 @@ node_modules/
 dist/
 apps/web/dist/
 
+# Generated model artifacts and prepared datasets
+output/
+apps/web/public/models/
+apps/compiler/data/processed/
+
 # Python
 __pycache__/
 *.pyc
