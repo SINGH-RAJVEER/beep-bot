@@ -40,9 +40,6 @@ The workspace uses Nx to orchestrate the TypeScript web app and Python compiler 
 # Install web and Nx dependencies
 bun install
 
-# Hydrate large model artifacts before running browser inference
-git lfs pull
-
 # Start the web app
 bun run dev
 
@@ -56,9 +53,9 @@ bun run test
 bun run graph
 ```
 
-For local WebGPU inference, export the model once with `bun run export:onnx`,
-then run `just dev`. Devenv starts only the web server; opening the web app
-loads the ONNX model into the browser's WebGPU context.
+For local WebGPU inference, download the browser model bundles from
+[RajveeerSingh/beepbot](https://huggingface.co/RajveeerSingh/beepbot), or export
+them with `bun run export:onnx`, then run `just dev`.
 
 ## Project Structure
 
@@ -72,7 +69,7 @@ beepbot/
       configs/              # Training configuration
       data/                 # Dataset and safety dictionary
       tests/                # Compiler tests
-  output/                   # Model artifacts and trained adapters
+  output/                   # Local model artifacts (ignored; hosted on Hugging Face)
   docs/                     # Technical and project documentation
   nx.json                   # Nx task defaults
   package.json              # Workspace scripts and Nx dependency

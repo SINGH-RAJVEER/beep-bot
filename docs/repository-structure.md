@@ -13,7 +13,7 @@ apps/
     configs/                   training configuration
     data/                      datasets and safety dictionary
     tests/                     compiler tests
-output/                        generated model artifacts
+output/                        local generated artifacts (ignored; hosted on HF)
 docs/                          architecture and operational documentation
 ```
 

@@ -7,6 +7,7 @@
 - [devenv](https://devenv.sh/) for the development shell
 - NVIDIA GPU with CUDA support (tested on RTX 4060 8GB)
 - [uv](https://docs.astral.sh/uv/) package manager
+- Hugging Face CLI (`hf`) for downloading model artifacts
 - ~5GB disk space (model downloads + dataset + checkpoints)
 
 ## Installation
@@ -20,10 +21,6 @@ devenv shell
 
 # Install the web workspace and Nx dependencies
 bun install
-
-# Download the large ONNX and model artifacts tracked by Git LFS
-git lfs install --local
-git lfs pull
 
 # Install compiler dependencies (including dev/test)
 cd apps/compiler
@@ -129,15 +126,30 @@ tokenizers and safety dictionaries:
 - `apps/web/public/models/beepbot-wasm/onnx`: FP32 graphs for the WASM fallback.
 
 The separate FP32 fallback is required because the WASM path receives float32
-decoder tensors. Git LFS tracks the large ONNX graph files. Browser inference
-does not use a backend service.
+decoder tensors. The large ONNX graph files are hosted on Hugging Face rather
+than tracked in Git. Browser inference does not use a backend service.
 
-The generated model bundles are intentionally not tracked in Git. Download
-them from [RajveeerSingh/beepbot](https://huggingface.co/RajveeerSingh/beepbot)
-or regenerate them with `bun run export:onnx` after downloading the trained
-adapter and base model. If the browser reports `protobuf parsing failed`, the
-model files are missing or invalid; restore the model bundle and hard-reload the
-page. BeepBot does not persist model responses in the browser Cache API.
+The generated model bundles are intentionally not tracked in Git. They are
+hosted at [RajveeerSingh/beepbot](https://huggingface.co/RajveeerSingh/beepbot).
+Download them into the paths expected by the web app:
+
+```bash
+hf download RajveeerSingh/beepbot \
+    --repo-type model \
+    --include "browser/webgpu/*" "browser/wasm/*" \
+    --local-dir /tmp/beepbot-models
+
+mkdir -p apps/web/public/models/beepbot apps/web/public/models/beepbot-wasm
+cp -R /tmp/beepbot-models/browser/webgpu/. apps/web/public/models/beepbot/
+cp -R /tmp/beepbot-models/browser/wasm/. apps/web/public/models/beepbot-wasm/
+```
+
+The repository also contains the trained LoRA adapter under `adapter/`. To
+regenerate the browser bundles, download that adapter and the local BART base
+model, then run `bun run export:onnx`. If the browser reports `protobuf parsing
+failed`, the model files are missing or invalid; restore the model bundle and
+hard-reload the page. BeepBot does not persist model responses in the browser
+Cache API.
 
 Run the browser application after exporting with `just dev`, `devenv up`, or
 `bun run dev`. The first browser visit selects WebGPU when available, otherwise
@@ -148,7 +160,7 @@ it loads the WASM model.
 The root `Justfile` provides short aliases for the common workspace operations:
 
 ```bash
-just install       # Hydrate Git LFS artifacts and install dependencies
+just install       # Install web and compiler dependencies
 just dev           # Start the full devenv
 just export-onnx   # Export the merged model for browser inference
 just build         # Build the web application

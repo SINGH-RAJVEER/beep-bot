@@ -41,14 +41,6 @@
 				"command": "bun run format:check",
 				"cwd": "apps/web"
 			}
-		},
-		"preview": {
-			"executor": "nx:run-commands",
-			"cache": false,
-			"options": {
-				"command": "bun run preview",
-				"cwd": "apps/web"
-			}
 		}
 	}
 }

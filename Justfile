@@ -2,8 +2,6 @@ default:
 	@just --list
 
 install:
-	git lfs install --local
-	git lfs pull
 	bun install
 	cd apps/compiler && uv sync --extra dev
 
