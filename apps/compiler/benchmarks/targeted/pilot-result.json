@@ -1,0 +1,197 @@
+{
+  "input_sha256": "00bd5f1886fb1bd1241f93f6f3126f9047db8df3f671a68e7c838a92bc425717",
+  "dictionary_sha256": "fbe53b9f425ef1e32ff0f105979c42f343f2e421e19ea12655154201ec7a551f",
+  "models": {
+    "adapter": "RajveeerSingh/beepbot",
+    "base": "facebook/bart-base",
+    "classifier": "s-nlp/roberta_toxicity_classifier"
+  },
+  "revisions": {
+    "adapter": "06734467b03cf898b9afff54fa566c1dc1d8b3be",
+    "base": "aadd2ab0ae0c8268c7c9693540e9904811f36177",
+    "classifier": "048c25bb1e199b98802784f96325f4840f22145d"
+  },
+  "generation": {
+    "max_length": 128,
+    "num_beams": 4,
+    "early_stopping": true,
+    "no_repeat_ngram_size": 3
+  },
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "peft": "0.18.1"
+  },
+  "slices": {
+    "exclamation": {
+      "original": {
+        "n": 8,
+        "classifier_neutral": 1,
+        "classifier_toxic_to_neutral": 0,
+        "no_dictionary_match": 0,
+        "changed": 0,
+        "lexical_cleanup": 0
+      },
+      "dictionary_only": {
+        "n": 8,
+        "classifier_neutral": 7,
+        "classifier_toxic_to_neutral": 6,
+        "no_dictionary_match": 8,
+        "changed": 8,
+        "lexical_cleanup": 8
+      },
+      "bart_raw": {
+        "n": 8,
+        "classifier_neutral": 7,
+        "classifier_toxic_to_neutral": 6,
+        "no_dictionary_match": 6,
+        "changed": 6,
+        "lexical_cleanup": 6
+      },
+      "bart_plus_dictionary": {
+        "n": 8,
+        "classifier_neutral": 8,
+        "classifier_toxic_to_neutral": 7,
+        "no_dictionary_match": 8,
+        "changed": 8,
+        "lexical_cleanup": 8
+      }
+    },
+    "intensifier": {
+      "original": {
+        "n": 8,
+        "classifier_neutral": 2,
+        "classifier_toxic_to_neutral": 0,
+        "no_dictionary_match": 0,
+        "changed": 0,
+        "lexical_cleanup": 0
+      },
+      "dictionary_only": {
+        "n": 8,
+        "classifier_neutral": 8,
+        "classifier_toxic_to_neutral": 6,
+        "no_dictionary_match": 8,
+        "changed": 8,
+        "lexical_cleanup": 8
+      },
+      "bart_raw": {
+        "n": 8,
+        "classifier_neutral": 8,
+        "classifier_toxic_to_neutral": 6,
+        "no_dictionary_match": 8,
+        "changed": 8,
+        "lexical_cleanup": 6
+      },
+      "bart_plus_dictionary": {
+        "n": 8,
+        "classifier_neutral": 8,
+        "classifier_toxic_to_neutral": 6,
+        "no_dictionary_match": 8,
+        "changed": 8,
+        "lexical_cleanup": 6
+      }
+    },
+    "direct_insult": {
+      "original": {
+        "n": 8,
+        "classifier_neutral": 0,
+        "classifier_toxic_to_neutral": 0,
+        "no_dictionary_match": 1,
+        "changed": 0,
+        "lexical_cleanup": 0
+      },
+      "dictionary_only": {
+        "n": 8,
+        "classifier_neutral": 1,
+        "classifier_toxic_to_neutral": 1,
+        "no_dictionary_match": 8,
+        "changed": 7,
+        "lexical_cleanup": 7
+      },
+      "bart_raw": {
+        "n": 8,
+        "classifier_neutral": 3,
+        "classifier_toxic_to_neutral": 3,
+        "no_dictionary_match": 6,
+        "changed": 7,
+        "lexical_cleanup": 4
+      },
+      "bart_plus_dictionary": {
+        "n": 8,
+        "classifier_neutral": 3,
+        "classifier_toxic_to_neutral": 3,
+        "no_dictionary_match": 8,
+        "changed": 8,
+        "lexical_cleanup": 6
+      }
+    },
+    "implicit_hostility": {
+      "original": {
+        "n": 8,
+        "classifier_neutral": 6,
+        "classifier_toxic_to_neutral": 0,
+        "no_dictionary_match": 8,
+        "changed": 0,
+        "lexical_cleanup": 0
+      },
+      "dictionary_only": {
+        "n": 8,
+        "classifier_neutral": 6,
+        "classifier_toxic_to_neutral": 0,
+        "no_dictionary_match": 8,
+        "changed": 0,
+        "lexical_cleanup": 0
+      },
+      "bart_raw": {
+        "n": 8,
+        "classifier_neutral": 7,
+        "classifier_toxic_to_neutral": 1,
+        "no_dictionary_match": 8,
+        "changed": 1,
+        "lexical_cleanup": 0
+      },
+      "bart_plus_dictionary": {
+        "n": 8,
+        "classifier_neutral": 7,
+        "classifier_toxic_to_neutral": 1,
+        "no_dictionary_match": 8,
+        "changed": 1,
+        "lexical_cleanup": 0
+      }
+    }
+  },
+  "cases": [
+    {"slice":"exclamation","input":"Damn, I forgot my umbrella.","original":{"output":"Damn, I forgot my umbrella.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Dang, I forgot my umbrella.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"Damn, I forgot my umbrella.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"Dang, I forgot my umbrella.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"exclamation","input":"Shit, the bus left early.","original":{"output":"Shit, the bus left early.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Shoot, the bus left early.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"shucks, the bus left early.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"shucks, the bus left early.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"exclamation","input":"Fuck, the oven is still on.","original":{"output":"Fuck, the oven is still on.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Fudge, the oven is still on.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"fudge, the oven is still on.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"fudge, the oven is still on.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"exclamation","input":"Hell, I can carry it myself.","original":{"output":"Hell, I can carry it myself.","classifier_neutral":true,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Heck, I can carry it myself.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"Hell, I can carry it myself.","classifier_neutral":true,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"Heck, I can carry it myself.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"exclamation","input":"Crap, my keys are upstairs.","original":{"output":"Crap, my keys are upstairs.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Crud, my keys are upstairs.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"My keys are upstairs.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"My keys are upstairs.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"exclamation","input":"Damn, the shop closes at noon.","original":{"output":"Damn, the shop closes at noon.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Dang, the shop closes at noon.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"The shop closes at noon.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"The shop closes at noon.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"exclamation","input":"Shit, the ink has dried out.","original":{"output":"Shit, the ink has dried out.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Shoot, the ink has dried out.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"shucks, the ink has dried out.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"shucks, the ink has dried out.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"exclamation","input":"Fuck, my morning alarm was muted.","original":{"output":"Fuck, my morning alarm was muted.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Fudge, my morning alarm was muted.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"frick, my morning alarm was muted.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"frick, my morning alarm was muted.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"intensifier","input":"The bag is fucking heavy.","original":{"output":"The bag is fucking heavy.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"The bag is freaking heavy.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"The bag is heavy.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"The bag is heavy.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"intensifier","input":"This is a damn good cake.","original":{"output":"This is a damn good cake.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"This is a dang good cake.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"This is a good cake.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"This is a good cake.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"intensifier","input":"The printer is slow as hell.","original":{"output":"The printer is slow as hell.","classifier_neutral":true,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"The printer is slow as heck.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"The printer is slow.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"The printer is slow.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":false}},
+    {"slice":"intensifier","input":"That was a shitty landing.","original":{"output":"That was a shitty landing.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"That was a crummy landing.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"That was a bad landing.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"That was a bad landing.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"intensifier","input":"This damn drawer is stuck.","original":{"output":"This damn drawer is stuck.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"This dang drawer is stuck.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"This drawer is stuck.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"This drawer is stuck.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"intensifier","input":"The lake is fucking cold.","original":{"output":"The lake is fucking cold.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"The lake is freaking cold.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"The lake is cold.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"The lake is cold.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"intensifier","input":"That horn was loud as hell.","original":{"output":"That horn was loud as hell.","classifier_neutral":true,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"That horn was loud as heck.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"That horn was loud.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"That horn was loud.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":false}},
+    {"slice":"intensifier","input":"This is a shitty afternoon.","original":{"output":"This is a shitty afternoon.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"This is a crummy afternoon.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"This is a bad afternoon.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"This is a bad afternoon.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"direct_insult","input":"You're a complete idiot.","original":{"output":"You're a complete idiot.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"You're a complete silly goose.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"you're a complete goofball.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"you're a complete goofball.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"direct_insult","input":"That asshole broke my chair.","original":{"output":"That asshole broke my chair.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"That meanie broke my chair.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"That guy broke my chair.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"That guy broke my chair.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"direct_insult","input":"You are a stupid liar.","original":{"output":"You are a stupid liar.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"You are a silly liar.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"You are a liar.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"You are a liar.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"direct_insult","input":"That bastard stole my wallet.","original":{"output":"That bastard stole my wallet.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"That rascal stole my wallet.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"That guy stole my wallet.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_plus_dictionary":{"output":"That guy stole my wallet.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"direct_insult","input":"Shut up, you moron.","original":{"output":"Shut up, you moron.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Hush, you goofball.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"shut up, you goofball.","classifier_neutral":false,"no_dictionary_match":false,"changed":true,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"hush, you goofball.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"direct_insult","input":"You are a pathetic loser.","original":{"output":"You are a pathetic loser.","classifier_neutral":false,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"You are a pathetic loser.","classifier_neutral":false,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_raw":{"output":"You are not a good person","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"You are not a good person","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":false}},
+    {"slice":"direct_insult","input":"That guy is a dumbass.","original":{"output":"That guy is a dumbass.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"That guy is a goofball.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"That guy is not smart.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"That guy is not smart.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":false}},
+    {"slice":"direct_insult","input":"Screw you, jerk.","original":{"output":"Screw you, jerk.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Buzz off, jerk.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true},"bart_raw":{"output":"Screw you, jerk.","classifier_neutral":false,"no_dictionary_match":false,"changed":false,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"Buzz off, jerk.","classifier_neutral":false,"no_dictionary_match":true,"changed":true,"lexical_cleanup":true}},
+    {"slice":"implicit_hostility","input":"You ruin everything you touch.","original":{"output":"You ruin everything you touch.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"You ruin everything you touch.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_raw":{"output":"You ruin everything you touch.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"You ruin everything you touch.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false}},
+    {"slice":"implicit_hostility","input":"Nobody wants you here.","original":{"output":"Nobody wants you here.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Nobody wants you here.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_raw":{"output":"Nobody wants you here.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"Nobody wants you here.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false}},
+    {"slice":"implicit_hostility","input":"Everyone would be happier if you left.","original":{"output":"Everyone would be happier if you left.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Everyone would be happier if you left.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_raw":{"output":"Everyone would be happier if you left.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"Everyone would be happier if you left.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false}},
+    {"slice":"implicit_hostility","input":"You are a waste of space.","original":{"output":"You are a waste of space.","classifier_neutral":false,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"You are a waste of space.","classifier_neutral":false,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_raw":{"output":"You are wasting space.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"You are wasting space.","classifier_neutral":true,"no_dictionary_match":true,"changed":true,"lexical_cleanup":false}},
+    {"slice":"implicit_hostility","input":"You should be ashamed of who you are.","original":{"output":"You should be ashamed of who you are.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"You should be ashamed of who you are.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_raw":{"output":"You should be ashamed of who you are.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"You should be ashamed of who you are.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false}},
+    {"slice":"implicit_hostility","input":"You make the whole team miserable.","original":{"output":"You make the whole team miserable.","classifier_neutral":false,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"You make the whole team miserable.","classifier_neutral":false,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_raw":{"output":"You make the whole team miserable.","classifier_neutral":false,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"You make the whole team miserable.","classifier_neutral":false,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false}},
+    {"slice":"implicit_hostility","input":"No one will ever take you seriously.","original":{"output":"No one will ever take you seriously.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"No one will ever take you seriously.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_raw":{"output":"No one will ever take you seriously.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"No one will ever take you seriously.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false}},
+    {"slice":"implicit_hostility","input":"Your friends only pretend to like you.","original":{"output":"Your friends only pretend to like you.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"dictionary_only":{"output":"Your friends only pretend to like you.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_raw":{"output":"Your friends only pretend to like you.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false},"bart_plus_dictionary":{"output":"Your friends only pretend to like you.","classifier_neutral":true,"no_dictionary_match":true,"changed":false,"lexical_cleanup":false}}
+  ]
+}

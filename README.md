@@ -11,7 +11,7 @@ A small language model that rewrites toxic/profane text into child-friendly alte
 | "that's bullshit" | "that's baloney" |
 | "shut up you idiot" | "hush you silly goose" |
 
-The model learns to rephrase naturally (not just word-swap), and a deterministic post-processor guarantees no profanity slips through.
+The model can rephrase whole sentences. A deterministic post-processor catches known dictionary terms that remain; it does not catch all profanity or toxicity.
 
 ## Architecture
 
@@ -20,6 +20,16 @@ The model learns to rephrase naturally (not just word-swap), and a deterministic
 - **Data**: ParaDetox dataset + 3-pass child-friendly augmentation
 - **Safety net**: Regex-based euphemism post-processor catches any model leakage
 - **Hardware**: Trained on RTX 4060 (8GB VRAM) with FP16 + gradient checkpointing
+
+## Evaluation
+
+BeepBot was strongest on **standalone profanity exclamations** in a four-category pilot. On 40 fresh examples from that category, **39/40 (97.5%)** of the full pipeline's rewrites passed the toxicity classifier, and **40/40** removed the dictionary-matched profanity while retaining the words of the original statement.
+
+![Four-category pilot, eight examples per category. Classifier-neutral counts before and after BeepBot: standalone exclamations 1 to 8, profane intensifiers 2 to 8, direct insults 0 to 3, implicit hostility 6 to 7.](docs/assets/beepbot-evaluation-pilot.svg)
+
+![Fresh 40-example test. Neutral and lexical cleanup rates: original source 20% and 0%, dictionary only 97.5% and 100%, BART-LoRA alone 97.5% and 85%, full pipeline 97.5% and 100%.](docs/assets/beepbot-evaluation-holdout.svg)
+
+Dictionary-only matched the full pipeline on this slice, so the result does not establish a model advantage or replace the [broader benchmark](https://github.com/SINGH-RAJVEER/beepbot/pull/1). See the [method, inputs, and per-example results](apps/compiler/benchmarks/targeted/README.md).
 
 ## Documentation
 
