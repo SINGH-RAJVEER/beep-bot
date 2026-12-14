@@ -31,6 +31,12 @@ BeepBot was strongest on **standalone profanity exclamations** in a four-categor
 
 Dictionary-only matched the full pipeline on this slice, so the result does not establish a model advantage or replace the [broader benchmark](https://github.com/SINGH-RAJVEER/beepbot/pull/1). See the [method, inputs, and per-example results](apps/compiler/benchmarks/targeted/README.md).
 
+### Single-core WASM throughput
+
+BeepBot generated **19.92 output tokens per second** on **one logical CPU** of an Intel Xeon Platinum 8573C. This was a warmed-up, batch-size-one run using the FP32 ONNX model and ONNX Runtime Web's WASM backend in Node.js. Across 15 timed requests, it generated 156 tokens in 7.832 seconds. Median request time was 511 ms. This measures CPU inference, not browser-tab performance or first-load time.
+
+[Benchmark setup and reproduction steps](docs/beepbot-wasm-benchmark.md) · [Raw timings](docs/evaluation/wasm-single-core-2026-12-14.json)
+
 ## Documentation
 
 | Document | Description |

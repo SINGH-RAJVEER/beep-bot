@@ -1,0 +1,101 @@
+{
+  "platform": "linux",
+  "node": "v24.24.0",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "affinity": "0",
+  "backend": "onnxruntime-web WASM (Node.js)",
+  "threads": 1,
+  "precision": "fp32",
+  "settings": {
+    "max_new_tokens": 128,
+    "num_beams": 4,
+    "no_repeat_ngram_size": 3
+  },
+  "warmup_requests": 5,
+  "timed_requests": 15,
+  "timed_region": "model.generate only, including encoder and decoder; no tokenization, download, or regex",
+  "token_count_definition": "output sequence IDs excluding BART BOS, EOS and PAD; counts chosen output only",
+  "localModelLoadMs": 6184.184998,
+  "tokens": 156,
+  "seconds": 7.831680757999998,
+  "tokens_per_second": 19.91909589019538,
+  "p50_latency_ms": 510.74148799999966,
+  "p95_latency_ms": 764.2474089999996,
+  "trials": [
+    {
+      "input_index": 0,
+      "elapsedMs": 294.84447699999873,
+      "tokens": 5
+    },
+    {
+      "input_index": 1,
+      "elapsedMs": 522.0794409999999,
+      "tokens": 11
+    },
+    {
+      "input_index": 2,
+      "elapsedMs": 635.2567390000004,
+      "tokens": 13
+    },
+    {
+      "input_index": 3,
+      "elapsedMs": 479.5368979999985,
+      "tokens": 8
+    },
+    {
+      "input_index": 4,
+      "elapsedMs": 723.0361130000001,
+      "tokens": 15
+    },
+    {
+      "input_index": 0,
+      "elapsedMs": 326.1261830000003,
+      "tokens": 5
+    },
+    {
+      "input_index": 1,
+      "elapsedMs": 494.03648599999906,
+      "tokens": 11
+    },
+    {
+      "input_index": 2,
+      "elapsedMs": 616.5294999999987,
+      "tokens": 13
+    },
+    {
+      "input_index": 3,
+      "elapsedMs": 447.79539900000054,
+      "tokens": 8
+    },
+    {
+      "input_index": 4,
+      "elapsedMs": 654.2127920000003,
+      "tokens": 15
+    },
+    {
+      "input_index": 0,
+      "elapsedMs": 285.39967500000057,
+      "tokens": 5
+    },
+    {
+      "input_index": 1,
+      "elapsedMs": 510.74148799999966,
+      "tokens": 11
+    },
+    {
+      "input_index": 2,
+      "elapsedMs": 656.5036749999999,
+      "tokens": 13
+    },
+    {
+      "input_index": 3,
+      "elapsedMs": 421.33448300000236,
+      "tokens": 8
+    },
+    {
+      "input_index": 4,
+      "elapsedMs": 764.2474089999996,
+      "tokens": 15
+    }
+  ]
+}
