@@ -31,9 +31,13 @@ The model can rephrase whole sentences. A deterministic post-processor catches k
 | --- | ---: |
 | Original input | 9/391 (2.3%) |
 | Dictionary only | 188/391 (48.1%) |
+| Plain BART (no fine-tuning) | 9/391 (2.3%) |
+| Plain BART + dictionary | 187/391 (47.8%) |
 | BART + LoRA | 272/391 (69.6%) |
 | **BART + LoRA + dictionary** | **275/391 (70.3%)** |
 | Human reference | 372/391 (95.1%) |
+
+Plain BART left **389/391** inputs unchanged after token normalization. Starting from the same BART checkpoint, the trained LoRA adapter raised the classifier pass rate by **67.3 percentage points** before dictionary cleanup.
 
 Of the 382 inputs the classifier originally flagged, **266 (69.6%)** passed after the full pipeline. These figures measure classifier neutrality on this benchmark, not meaning preservation, fluency, or general safety. See the [full report](docs/beepbot-textdetox-en-2026-12-14.md) and [aggregate results](docs/evaluation/textdetox-en-2026-12-14.json). The earlier [75-example ParaDetox run](docs/beepbot-sta-2026-12-14.md) is reported separately.
 

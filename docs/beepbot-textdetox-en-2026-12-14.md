@@ -6,11 +6,15 @@ The published BART + LoRA pipeline scored **275/391 (70.3%)** on English TextDet
 | --- | ---: | ---: | ---: |
 | Original input | 9/391 (2.3%) | 0/382 (0.0%) | 307/391 |
 | Dictionary only | 188/391 (48.1%) | 179/382 (46.9%) | 0/391 |
+| Plain BART (no fine-tuning) | 9/391 (2.3%) | 0/382 (0.0%) | 307/391 |
+| Plain BART + dictionary | 187/391 (47.8%) | 178/382 (46.6%) | 0/391 |
 | BART + LoRA, before dictionary cleanup | 272/391 (69.6%) | 263/382 (68.8%) | 5/391 |
 | BART + LoRA, after dictionary cleanup | 275/391 (70.3%) | 266/382 (69.6%) | 0/391 |
 | Human reference | 372/391 (95.1%) | 363/382 (95.0%) | 1/391 |
 
-Dictionary cleanup changed 5 raw outputs, increasing the pass count by three. It removed all dictionary matches, but the classifier still flagged 116 final outputs. Those measures capture different things. This run does not independently measure fluency or semantic preservation.
+Plain BART used the same tokenizer, inputs, decoding configuration and classifier, with no LoRA weights loaded. Its raw output was unchanged for 389/391 inputs after token normalization. The 187/391 (47.8%) result for plain BART with cleanup was close to dictionary-only (188/391 (48.1%)).
+
+For the fine-tuned model, dictionary cleanup changed 5 raw outputs, increasing the pass count by three. It removed all dictionary matches, but the classifier still flagged 116 final outputs. Those measures capture different things. This run does not independently measure fluency or semantic preservation.
 
 ## Score by whether the input matched the dictionary
 
@@ -27,6 +31,7 @@ From `apps/compiler`:
 
 ```sh
 PYTHONPATH=src uv run python scripts/evaluate_textdetox_en.py --out eval_textdetox_en.json
+PYTHONPATH=src uv run python scripts/evaluate_textdetox_en.py --base-only --out eval_textdetox_en_base.json
 ```
 
-The [aggregate result](evaluation/textdetox-en-2026-12-14.json) contains dataset and dictionary hashes, model revisions, environment versions, and generation settings. The [original 75-example ParaDetox evaluation](beepbot-sta-2026-12-14.md) remains separate.
+The [aggregate result](evaluation/textdetox-en-2026-12-14.json) and [plain-BART run record](evaluation/textdetox-en-base-2026-12-14.json) contain dataset and dictionary hashes, model revisions, environment versions, and generation settings. The [original 75-example ParaDetox evaluation](beepbot-sta-2026-12-14.md) remains separate.

@@ -96,7 +96,8 @@ def wilson(success, n):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--local-adapter", type=Path)
+    p.add_argument("--local-adapter", type=Path, help="Tokenizer bundle; also supplies LoRA weights unless --base-only")
+    p.add_argument("--base-only", action="store_true", help="Use plain BART weights without loading the LoRA adapter")
     p.add_argument("--dictionary", type=Path, default=Path("data/euphemism_dict.json"))
     p.add_argument("--threads", type=int, default=6)
     p.add_argument("--batch-size", type=int, default=16)
@@ -115,7 +116,8 @@ def main():
     base_id, base_rev = ASSETS["base"]
     base = BartForConditionalGeneration.from_pretrained(
         base_id, revision=base_rev, use_safetensors=True)
-    model = PeftModel.from_pretrained(base, adapter).merge_and_unload().eval()
+    # Use the same tokenizer and generation settings to isolate the weight change.
+    model = base.eval() if a.base_only else PeftModel.from_pretrained(base, adapter).merge_and_unload().eval()
     processor = EuphemismPostProcessor(a.dictionary)
     raw = []
     with torch.inference_mode():
@@ -136,6 +138,8 @@ def main():
     variants = {"original": inputs, "human_reference": human,
                 "dictionary_only": list(map(processor.process, inputs)),
                 "bart_raw": raw, "bart_plus_dictionary": final}
+    if a.base_only:
+        variants = {"original": inputs, "bart_base_raw": raw, "bart_base_plus_dictionary": final}
     masks = {"all": list(range(len(inputs))),
              "dictionary_match_in_source": [i for i, s in enumerate(inputs) if processor.contains_toxic(s)],
              "no_dictionary_match_in_source": [i for i, s in enumerate(inputs) if not processor.contains_toxic(s)]}
@@ -164,7 +168,7 @@ def main():
             )
         print(name, json.dumps(output["all"][name]), flush=True)
 
-    obj = dict(assets=ASSETS, data_sha256=data_sha, selection=counts, generation=GEN,
+    obj = dict(base_only=a.base_only, adapter_weights_loaded=not a.base_only, assets=ASSETS, data_sha256=data_sha, selection=counts, generation=GEN,
                batch_size=a.batch_size, torch_threads=a.threads,
                dictionary_sha256=hashlib.sha256(a.dictionary.read_bytes()).hexdigest(),
                packages={n: importlib.metadata.version(n) for n in
