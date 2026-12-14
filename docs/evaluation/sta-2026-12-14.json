@@ -1,0 +1,58 @@
+{
+  "revisions": {
+    "adapter": "06734467b03cf898b9afff54fa566c1dc1d8b3be",
+    "base": "aadd2ab0ae0c8268c7c9693540e9904811f36177",
+    "classifier": "048c25bb1e199b98802784f96325f4840f22145d",
+    "paradetox": "958b799a4c3a7c16463632465aaaa8ad083235a8",
+    "textdetox": "53eb3f15382ac581087e9468c0929f9cac8ad3e4"
+  },
+  "dataset_counts": {
+    "paradetox_rows": 19744,
+    "textdetox_english_rows": 0,
+    "augmented_rows": 38523,
+    "test_rows": 1926,
+    "test_rows_overlapping_train_by_normalized_input": 1822,
+    "test_rows_overlapping_train_or_validation_by_normalized_input": 1841,
+    "eligible_unique_inputs": 75,
+    "evaluated_unique_inputs": 75
+  },
+  "style_transfer_accuracy": {
+    "original_input": {
+      "non_toxic": 0,
+      "n": 75,
+      "rate": 0
+    },
+    "dictionary_only": {
+      "non_toxic": 2,
+      "n": 75,
+      "rate": 0.026667
+    },
+    "bart_lora_raw": {
+      "non_toxic": 21,
+      "n": 75,
+      "rate": 0.28
+    },
+    "bart_lora_plus_dictionary": {
+      "non_toxic": 21,
+      "n": 75,
+      "rate": 0.28
+    }
+  },
+  "dictionary_sha256": "fbe53b9f425ef1e32ff0f105979c42f343f2e421e19ea12655154201ec7a551f",
+  "sample_seed": 20261214,
+  "device": "cpu",
+  "batch_size": 16,
+  "generation": {
+    "max_length": 128,
+    "num_beams": 4,
+    "early_stopping": true,
+    "no_repeat_ngram_size": 3
+  },
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "datasets": "4.8.5",
+    "peft": "0.18.1",
+    "huggingface_hub": "0.36.2"
+  }
+}
