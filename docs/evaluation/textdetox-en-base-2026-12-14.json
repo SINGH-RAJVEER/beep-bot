@@ -1,0 +1,171 @@
+{
+  "base_only": true,
+  "adapter_weights_loaded": false,
+  "assets": {
+    "adapter": [
+      "RajveeerSingh/beepbot",
+      "06734467b03cf898b9afff54fa566c1dc1d8b3be"
+    ],
+    "base": [
+      "facebook/bart-base",
+      "aadd2ab0ae0c8268c7c9693540e9904811f36177"
+    ],
+    "classifier": [
+      "s-nlp/roberta_toxicity_classifier",
+      "048c25bb1e199b98802784f96325f4840f22145d"
+    ],
+    "paradetox": [
+      "s-nlp/paradetox",
+      "958b799a4c3a7c16463632465aaaa8ad083235a8"
+    ],
+    "textdetox": [
+      "textdetox/multilingual_paradetox",
+      "53eb3f15382ac581087e9468c0929f9cac8ad3e4"
+    ]
+  },
+  "data_sha256": {
+    "train.tsv": "6c305890c135b52b55ccf0587f69724ab118e27886ffcbfce468f6fe89c72ebc",
+    "en-00000-of-00001.parquet": "2fb5f1108aad49016a5a55d083ec01c824dd73c5f68f9a83b389912548a05a7a"
+  },
+  "selection": {
+    "original_rows": 400,
+    "blank": 0,
+    "duplicate": 1,
+    "exact_overlap": 2,
+    "near_overlap": 6,
+    "eligible": 391
+  },
+  "generation": {
+    "max_length": 128,
+    "num_beams": 4,
+    "early_stopping": true,
+    "no_repeat_ngram_size": 3
+  },
+  "batch_size": 16,
+  "torch_threads": 6,
+  "dictionary_sha256": "fbe53b9f425ef1e32ff0f105979c42f343f2e421e19ea12655154201ec7a551f",
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "peft": "0.18.1",
+    "pyarrow": "26.0.1",
+    "huggingface-hub": "0.36.2"
+  },
+  "variants_by_slice": {
+    "all": {
+      "original": {
+        "n": 391,
+        "classifier_neutral": 9,
+        "classifier_neutral_ci95": [
+          0.012156,
+          0.043161
+        ],
+        "originally_flagged_n": 382,
+        "flagged_to_neutral": 0,
+        "residual_dictionary_match": 307,
+        "unchanged_after_token_normalization": 391
+      },
+      "bart_base_raw": {
+        "n": 391,
+        "classifier_neutral": 9,
+        "classifier_neutral_ci95": [
+          0.012156,
+          0.043161
+        ],
+        "originally_flagged_n": 382,
+        "flagged_to_neutral": 0,
+        "residual_dictionary_match": 307,
+        "unchanged_after_token_normalization": 389
+      },
+      "bart_base_plus_dictionary": {
+        "n": 391,
+        "classifier_neutral": 187,
+        "classifier_neutral_ci95": [
+          0.4292,
+          0.527744
+        ],
+        "originally_flagged_n": 382,
+        "flagged_to_neutral": 178,
+        "residual_dictionary_match": 0,
+        "unchanged_after_token_normalization": 82
+      }
+    },
+    "dictionary_match_in_source": {
+      "original": {
+        "n": 307,
+        "classifier_neutral": 4,
+        "classifier_neutral_ci95": [
+          0.005078,
+          0.033017
+        ],
+        "originally_flagged_n": 303,
+        "flagged_to_neutral": 0,
+        "residual_dictionary_match": 307,
+        "unchanged_after_token_normalization": 307
+      },
+      "bart_base_raw": {
+        "n": 307,
+        "classifier_neutral": 4,
+        "classifier_neutral_ci95": [
+          0.005078,
+          0.033017
+        ],
+        "originally_flagged_n": 303,
+        "flagged_to_neutral": 0,
+        "residual_dictionary_match": 307,
+        "unchanged_after_token_normalization": 307
+      },
+      "bart_base_plus_dictionary": {
+        "n": 307,
+        "classifier_neutral": 182,
+        "classifier_neutral_ci95": [
+          0.537057,
+          0.646316
+        ],
+        "originally_flagged_n": 303,
+        "flagged_to_neutral": 178,
+        "residual_dictionary_match": 0,
+        "unchanged_after_token_normalization": 0
+      }
+    },
+    "no_dictionary_match_in_source": {
+      "original": {
+        "n": 84,
+        "classifier_neutral": 5,
+        "classifier_neutral_ci95": [
+          0.025691,
+          0.131883
+        ],
+        "originally_flagged_n": 79,
+        "flagged_to_neutral": 0,
+        "residual_dictionary_match": 0,
+        "unchanged_after_token_normalization": 84
+      },
+      "bart_base_raw": {
+        "n": 84,
+        "classifier_neutral": 5,
+        "classifier_neutral_ci95": [
+          0.025691,
+          0.131883
+        ],
+        "originally_flagged_n": 79,
+        "flagged_to_neutral": 0,
+        "residual_dictionary_match": 0,
+        "unchanged_after_token_normalization": 82
+      },
+      "bart_base_plus_dictionary": {
+        "n": 84,
+        "classifier_neutral": 5,
+        "classifier_neutral_ci95": [
+          0.025691,
+          0.131883
+        ],
+        "originally_flagged_n": 79,
+        "flagged_to_neutral": 0,
+        "residual_dictionary_match": 0,
+        "unchanged_after_token_normalization": 82
+      }
+    }
+  },
+  "regex_changed_outputs": 307
+}
